@@ -46,19 +46,33 @@ document.addEventListener('keydown', (e) => {
 
 // Los bloques que están más abajo aparecen con suavidad al llegar a ellos
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  const ojo = new IntersectionObserver((vistos) => vistos.forEach((v) => {
-    if (!v.isIntersecting) return;
-    v.target.classList.add('ver');
-    ojo.unobserve(v.target);
+  const mostrar = (el, demora) => {
+    el.style.setProperty('--d', `${demora}s`);
+    el.classList.add('ver');
     // al terminar, libera el elemento para que sus propias transiciones funcionen
-    setTimeout(() => v.target.classList.remove('rev', 'ver'), 1300);
-  }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.two>*,.head,.why>div,.team>div,.gal>figure,.news>a,.year').forEach((el) => {
-    if (el.getBoundingClientRect().top < innerHeight) return;
-    el.style.setProperty('--d', `${Math.min([...el.parentElement.children].indexOf(el), 4) * 0.07}s`);
-    el.classList.add('rev');
-    ojo.observe(el);
+    setTimeout(() => el.classList.remove('rev', 'ver'), demora * 1000 + 1300);
+  };
+  const observar = (els, opciones, alVer) => {
+    const ojo = new IntersectionObserver((vistos) => vistos.forEach((v) => {
+      if (!v.isIntersecting) return;
+      ojo.unobserve(v.target);
+      alVer(v.target);
+    }), opciones);
+    els.forEach((el) => ojo.observe(el));
+  };
+  const ocultar = (selector) => [...document.querySelectorAll(selector)].filter((el) => {
+    const abajo = el.getBoundingClientRect().top >= innerHeight;
+    if (abajo) el.classList.add('rev');
+    return abajo;
   });
+
+  observar(ocultar('.two>*,.head,.team>div,.gal>figure,.news>a,.year'), { rootMargin: '0px 0px -8% 0px' },
+    (el) => mostrar(el, Math.min([...el.parentElement.children].indexOf(el), 4) * 0.07));
+
+  // «¿Por qué estudiar…?»: los cuadros aparecen uno por uno. En celular, cada uno al llegar a él.
+  const cuadros = ocultar('.why>div');
+  if (matchMedia('(max-width:760px)').matches) observar(cuadros, { threshold: 0.25 }, (el) => mostrar(el, 0));
+  else if (cuadros.length) observar([cuadros[0].parentElement], { threshold: 0.3 }, () => cuadros.forEach((el, i) => mostrar(el, i * 0.35)));
 }
 
 const form = document.querySelector('form');
