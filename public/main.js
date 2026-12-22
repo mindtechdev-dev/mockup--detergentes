@@ -50,7 +50,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
     el.style.setProperty('--d', `${demora}s`);
     el.classList.add('ver');
     // al terminar, libera el elemento para que sus propias transiciones funcionen
-    setTimeout(() => el.classList.remove('rev', 'ver'), demora * 1000 + 1300);
+    setTimeout(() => el.classList.remove('rev', 'ver'), demora * 1000 + 1700);
   };
   const observar = (els, opciones, alVer) => {
     const ojo = new IntersectionObserver((vistos) => vistos.forEach((v) => {
@@ -72,7 +72,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
   // «¿Por qué estudiar…?»: los cuadros aparecen uno por uno. En celular, cada uno al llegar a él.
   const cuadros = ocultar('.why>div');
   if (matchMedia('(max-width:760px)').matches) observar(cuadros, { threshold: 0.25 }, (el) => mostrar(el, 0));
-  else if (cuadros.length) observar([cuadros[0].parentElement], { threshold: 0.3 }, () => cuadros.forEach((el, i) => mostrar(el, i * 0.35)));
+  else if (cuadros.length) observar([cuadros[0].parentElement], { threshold: 0.3 }, () => cuadros.forEach((el, i) => mostrar(el, i * 0.3)));
 }
 
 const form = document.querySelector('form');

@@ -82,7 +82,7 @@ aside.mas a{line-height:1.35;padding:12px 0}aside.mas time{display:block;font-si
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:var(--ease)}
 .rev{opacity:0;transform:translateY(22px)}.rev.ver{opacity:1;transform:none;transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
-/* los cuadros de «Por qué estudiar» se despliegan de izquierda a derecha */
-.why>.rev{transform:none}.why>.rev.ver{transition:none;animation:desplegar .9s var(--ease) var(--d,0s) both}
-@keyframes desplegar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.rev{opacity:1;transform:none}}
+/* «Por qué estudiar»: cada cuadro se aclara en su lugar y su contenido se desliza apenas desde la izquierda */
+.why>.rev{transform:none}.why>.rev>*{transform:translateX(-26px)}
+.why>.rev.ver{transition:opacity 1.3s cubic-bezier(.4,0,.3,1) var(--d,0s)}.why>.rev.ver>*{transform:none;transition:transform 1.5s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.rev,.why>.rev>*{opacity:1;transform:none}}
