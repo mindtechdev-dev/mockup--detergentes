@@ -1,0 +1,14 @@
+{
+  "name": "mockup-ingenieria-ambiental-uach",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fotos": "node scripts/fotos.mjs",
+    "dev": "npm run fotos && astro dev",
+    "build": "npm run fotos && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  }
+}

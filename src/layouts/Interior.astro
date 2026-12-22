@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+import Enlace from '../components/Enlace.astro';
+import { menu } from '../data/site.js';
+// seccion: nombre del menú cuyas páginas se listan al costado (opcional)
+const { titulo, bajada, seccion } = Astro.props;
+const paginas = seccion && menu.find(([t]) => t === seccion)[1];
+---
+<Base titulo={`${titulo} | Ingeniería Ambiental UACh`}>
+  <div class="top"><div class="wrap"><h1>{titulo}</h1><p>{bajada}</p></div></div>
+  <div class="sec">
+    <div class:list={['wrap', 'page', { full: !paginas }]}>
+      <main><slot /></main>
+      {paginas && <aside><b>{seccion}</b>{paginas.map(([t, h]) => <Enlace href={h}>{t}</Enlace>)}</aside>}
+    </div>
+  </div>
+</Base>

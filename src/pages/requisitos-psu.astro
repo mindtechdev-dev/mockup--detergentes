@@ -1,0 +1,17 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Enlace from '../components/Enlace.astro';
+import PorConfirmar from '../components/PorConfirmar.astro';
+import { ADMISION } from '../data/site.js';
+const ponderaciones = [['Lenguaje y Comunicación', 20], ['Matemáticas', 30], ['Ciencias', 10], ['Notas de Enseñanza Media', 10], ['Ranking', 30]];
+---
+<Interior titulo="Requisitos PAES" bajada="Ponderaciones para postular a la carrera." seccion="Admisión">
+  <p><PorConfirmar>Ponderaciones del sitio actual, por confirmar para 2027</PorConfirmar></p>
+  <div class="bars">
+    {ponderaciones.map(([nombre, valor]) => <div><span>{nombre}</span><i style={`--v:${valor}%`} /><b>{valor}%</b></div>)}
+  </div>
+  <div class="row">
+    <Enlace class="btn" href={ADMISION}>Postula aquí</Enlace>
+    <Enlace class="btn ghost" href="https://www.uach.cl/dw/admision/simulador.php">Simula tu ingreso</Enlace>
+  </div>
+</Interior>

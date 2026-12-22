@@ -1,0 +1,13 @@
+// Prefijo de cada ramo: e especialidad, g general, v vinculante, o optativo, # subtítulo.
+export const colores={e:'var(--lake)',g:'#B4532A',v:'#C58A12',o:'#4F9A3A'};
+
+export const malla=[['Primer año',['I',['e Ingeniería Ambiental','e Sociedad y Medio Ambiente','g Matemática y Razonamiento Matemático','g Física Conceptual','g Lógica del Lenguaje y Comprensión de Texto','g Educación Física y Salud','o Optativo de Formación General I']],
+  ['II',['e Contaminación y Problemas Ambientales','e Antropología Cultural','g Química General e Inorgánica','g Inglés Instrumental Básico','g Elaboración de Informes Técnicos','v Cálculo Aplicado a la Ingeniería Ambiental','o Optativo de Formación General II']]],
+  ['Segundo año',['III',['e Sistemas Complejos e Interrelaciones','e Física Mecánica Aplicada para Ingeniería Ambiental','g Química Orgánica','g Inglés Instrumental Intermedio','g Álgebra Lineal para la Resolución de Problemas','g Biología']],
+  ['IV',['e Economía Ambiental','e Derecho y Legislación Ambiental Aplicada','g Bioquímica','v Termodinámica Aplicada a Procesos de Ingeniería Ambiental','v Química Aplicada a Procesos y Medio Ambiente','o Optativo de Formación General III']]],
+  ['Tercer año',['V',['e Microbiología Aplicada','e Ciencias Descriptivas de la Tierra','g Fisiología de la Interacción de los Seres Vivos y el Medio Ambiente','g Fisicoquímica','v Gestión Ambiental y Sistemas de Certificación','v Sistemas de Tratamiento']],
+  ['VI',['e Atmósfera, Clima y Cambio Climático','e Gestión Integral de Residuos Líquidos y Sólidos','e Ecología','g Estadística Aplicada','o Optativo de Especialización I']]],
+  ['Cuarto año',['VII',['e Eficiencia Energética y Ecodiseño','e Reducción, Reutilización y Reciclaje de Residuos','e Gestión Integral de Residuos Gaseosos','v Evaluación de Impacto Ambiental','o Optativo de Especialización II','o Optativo de Especialización III']],
+  ['VIII',['e Modelo de Remediación','e Vinculación Social','e Socioecología','v Laboratorio Ambiental e Interpretación de Parámetros','v Toxicología Ambiental','v Formulación y Evaluación de Proyectos','o Optativo de Especialización IV']]],
+  ['Quinto año',['IX',['# Modalidad I','e Proyecto de Título','e Ética Profesional','v Práctica Profesional','v Integración de Metodologías para la Gestión de Proyectos Ambientales','o Optativo de Profundización I','# Modalidad II','e Ética Profesional','v Práctica Profesional','v Integración de Metodologías para la Gestión de Proyectos Ambientales','o Optativos de Profundización I, II y III']],
+  ['X',['# Modalidad I','e Trabajo de Título','o Optativo de Profundización II','o Optativo de Profundización III','# Modalidad II','e Proyecto de Seminario','o Optativo de Profundización IV']]]];

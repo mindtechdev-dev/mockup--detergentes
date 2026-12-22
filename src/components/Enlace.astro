@@ -1,0 +1,5 @@
+---
+const { href, ...resto } = Astro.props;
+const externo = href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
+---
+<a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined} {...externo} {...resto}><slot /></a>

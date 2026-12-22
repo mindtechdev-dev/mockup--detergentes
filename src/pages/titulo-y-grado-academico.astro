@@ -1,0 +1,15 @@
+---
+import Interior from '../layouts/Interior.astro';
+import PorConfirmar from '../components/PorConfirmar.astro';
+---
+<Interior titulo="Título y grado académico" bajada="Datos formales de la carrera." seccion="La carrera">
+  <dl>
+    <div><dt>Título profesional</dt><dd>Ingeniero(a) Ambiental</dd></div>
+    <div><dt>Grados académicos</dt><dd>Bachiller en Ciencias Ambientales<br />Licenciado(a) en Ciencias Ambientales</dd></div>
+    <div><dt>Duración</dt><dd>Diez semestres lectivos</dd></div>
+    <div><dt>Régimen</dt><dd>Semestral y diurno, con currículum semiflexible</dd></div>
+    <div><dt>Sede</dt><dd>Puerto Montt</dd></div>
+    <div><dt>Arancel 2027</dt><dd><PorConfirmar /></dd></div>
+    <div><dt>Vacantes 2027</dt><dd><PorConfirmar /></dd></div>
+  </dl>
+</Interior>

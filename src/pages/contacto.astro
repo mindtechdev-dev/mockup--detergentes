@@ -1,0 +1,24 @@
+---
+import Interior from '../layouts/Interior.astro';
+import PorConfirmar from '../components/PorConfirmar.astro';
+---
+<Interior titulo="Contacto" bajada="Escríbenos o visítanos en Puerto Montt.">
+  <div class="two" style="align-items:start">
+    <form>
+      <label>Nombre<input required autocomplete="name" /></label>
+      <label>Correo<input type="email" required autocomplete="email" /></label>
+      <label>Asunto<input /></label>
+      <label>Mensaje<textarea rows="5"></textarea></label>
+      <div><button class="btn">Enviar mensaje</button></div>
+      <p class="ok" role="status" hidden>Esto es un mockup: el mensaje no se envió. En el sitio final llegará a la Escuela.</p>
+    </form>
+    <div>
+      <dl>
+        <div><dt>Dirección</dt><dd>Los Pinos s/n, Balneario Pelluco, Puerto Montt</dd></div>
+        <div><dt>Teléfono</dt><dd><a href="tel:+56652277100">+56 65 2277100</a></dd></div>
+        <div><dt>Correo</dt><dd><PorConfirmar /></dd></div>
+      </dl>
+      <iframe title="Mapa" loading="lazy" src="https://www.google.com/maps?q=Universidad+Austral+de+Chile+Sede+Puerto+Montt+Pelluco&output=embed"></iframe>
+    </div>
+  </div>
+</Interior>

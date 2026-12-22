@@ -1,0 +1,35 @@
+---
+import Interior from '../layouts/Interior.astro';
+import PorConfirmar from '../components/PorConfirmar.astro';
+import { colores, malla } from '../data/malla.js';
+const areas = [['e', 'Especialidad'], ['g', 'Formación general'], ['v', 'Formación vinculante'], ['o', 'Optativos']];
+// Separa los ramos en grupos cada vez que aparece un subtítulo (#).
+const grupos = (ramos) => ramos.reduce((g, r) => {
+  if (r[0] === '#') g.push({ titulo: r.slice(2), ramos: [] });
+  else (g.at(-1) ?? g[g.push({ ramos: [] }) - 1]).ramos.push(r);
+  return g;
+}, []);
+---
+<Interior titulo="Malla curricular" bajada="Diez semestres, cinco años." seccion="Plan de estudios">
+  <p><PorConfirmar>Malla de 2019, por confirmar si sigue vigente</PorConfirmar></p>
+  <ul class="key">{areas.map(([k, t]) => <li style={`--c:${colores[k]}`}>{t}</li>)}</ul>
+  {malla.map(([anio, ...semestres]) => (
+    <section class="year">
+      <h2>{anio}</h2>
+      <div class="sems">
+        {semestres.map(([numero, ramos]) => (
+          <div>
+            <h3>Semestre {numero}</h3>
+            {grupos(ramos).map((g) => (
+              <>
+                {g.titulo && <h4>{g.titulo}</h4>}
+                <ul>{g.ramos.map((r) => <li style={`--c:${colores[r[0]]}`}>{r.slice(2)}</li>)}</ul>
+              </>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+  <p>Al terminar el segundo año se obtiene el Bachillerato en Ciencias Ambientales; al terminar el cuarto, la Licenciatura; y al terminar el quinto, el título profesional.</p>
+</Interior>

@@ -1,0 +1,9 @@
+---
+// fotos: [archivo, texto, tamaño opcional ('big' | 'wide')]
+const { fotos } = Astro.props;
+---
+<div class="gal">
+  {fotos.map(([foto, texto, clase]) => (
+    <figure class={clase}><img src={`/img/${foto}`} alt={texto} loading="lazy" /><figcaption>{texto}</figcaption></figure>
+  ))}
+</div>

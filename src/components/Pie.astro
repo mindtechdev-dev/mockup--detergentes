@@ -1,0 +1,30 @@
+---
+import Enlace from './Enlace.astro';
+import PorConfirmar from './PorConfirmar.astro';
+import { INSTAGRAM } from '../data/site.js';
+const enlaces = [
+  ['Universidad Austral de Chile', 'https://www.uach.cl/'],
+  ['Sede Puerto Montt', 'https://pmontt.uach.cl/'],
+  ['Facultad de Ciencias', 'http://www.ciencias.uach.cl'],
+  ['Guía telefónica', 'http://www.uach.cl/dw/guia/'],
+  ['Intranet', 'http://intranet.uach.cl/'],
+];
+---
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="/img/logo.png" alt="Universidad Austral de Chile" />
+      <p>Escuela de Ingeniería Ambiental<br />Sede Puerto Montt</p>
+      <p>Universidad acreditada por 6 años, hasta septiembre de 2028.</p>
+    </div>
+    <div>
+      <b>Contacto</b>
+      <p>Los Pinos s/n, Balneario Pelluco, Puerto Montt</p>
+      <p><a href="tel:+56652277100">+56 65 2277100</a></p>
+      <p>Correo de la Escuela <PorConfirmar /></p>
+      <p><Enlace href={INSTAGRAM}>Instagram @ambientaluach</Enlace></p>
+    </div>
+    <div class="l"><b>Enlaces</b>{enlaces.map(([t, h]) => <Enlace href={h}>{t}</Enlace>)}</div>
+  </div>
+</footer>
+<div class="legal">© Universidad Austral de Chile. Propuesta de diseño, no es el sitio oficial.</div>

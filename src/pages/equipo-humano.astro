@@ -1,0 +1,9 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Equipo from '../components/Equipo.astro';
+import PorConfirmar from '../components/PorConfirmar.astro';
+---
+<Interior titulo="Cuerpo académico" bajada="Las personas que forman a nuestros estudiantes.">
+  <p><PorConfirmar>Faltan fotos, nombres y especialidades</PorConfirmar></p>
+  <Equipo pendientes={9} />
+</Interior>

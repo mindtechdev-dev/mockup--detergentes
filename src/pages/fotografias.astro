@@ -1,0 +1,17 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Galeria from '../components/Galeria.astro';
+---
+<Interior titulo="Fotografías" bajada="Salidas a terreno, charlas y campañas.">
+  <Galeria fotos={[
+    ['playa.jpg', 'Limpieza de playa en Isla Tenglo, septiembre de 2021', 'big'],
+    ['planta.jpg', 'Planta de tratamiento, Los Muermos'],
+    ['charla.jpg', 'Charla: escenario energético en Chile'],
+    ['panama.png', 'Charla abierta del Dr. Juan Guillermo Martín', 'wide'],
+    ['limpieza2.jpg', 'Limpieza de playa'],
+    ['limpieza3.jpg', 'Limpieza de playa'],
+    ['dae.jpg', 'Iván Vera y Joaquín Soto, ganadores de proyecto DAE', 'wide alta'],
+    ['regala.jpg', 'Campaña Regala Verde 2020', 'wide'],
+    ['gen.jpg', 'Generación 2019', 'wide'],
+  ]} />
+</Interior>
