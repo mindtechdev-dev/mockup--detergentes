@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { noticias } from '../../data/site.js';
+export const getStaticPaths = () => noticias.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+const { n } = Astro.props;
+const otras = noticias.filter((o) => o !== n);
+---
+<Base titulo={`${n.titulo} | Ingeniería Ambiental UACh`}>
+  <div class="top"><div class="wrap"><h1>{n.titulo}</h1><p>{n.fecha}</p></div></div>
+  <div class="sec">
+    <div class="wrap page">
+      <main class="nota">
+        <img src={`/img/${n.foto}.jpg`} alt="" />
+        {n.texto.map((t) => Array.isArray(t) ? <><h2>{t[0]}</h2><p>{t[1]}</p></> : <p>{t}</p>)}
+        <p class="autor">Por {n.autor}.</p>
+        <span class="pc">Versión resumida para el mockup</span>
+        <div class="row"><a class="btn ghost" href="/noticias/">Ver todas las noticias</a></div>
+      </main>
+      <aside class="mas"><b>Más noticias</b>{otras.map((o) => <a href={`/noticias/${o.slug}/`}>{o.titulo}<time>{o.fecha}</time></a>)}</aside>
+    </div>
+  </div>
+</Base>

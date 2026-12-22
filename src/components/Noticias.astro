@@ -1,12 +1,11 @@
 ---
-import Enlace from './Enlace.astro';
 import { noticias } from '../data/site.js';
 ---
 <div class="news">
-  {noticias.map((n) => (
-    <Enlace href={n.href}>
+  {noticias.map((n, i) => (
+    <a href={`/noticias/${n.slug}/`}>
       <img src={`/img/${n.foto}.jpg`} alt="" loading="lazy" />
-      <div><time>{n.fecha}</time><h3>{n.titulo}</h3>{n.resumen && <p>{n.resumen}</p>}</div>
-    </Enlace>
+      <div><time>{n.fecha}</time><h3>{n.titulo}</h3>{i === 0 && <p>{n.resumen}</p>}</div>
+    </a>
   ))}
 </div>

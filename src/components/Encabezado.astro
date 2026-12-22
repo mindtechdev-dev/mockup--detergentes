@@ -4,11 +4,11 @@ import { menu, ADMISION } from '../data/site.js';
 ---
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/img/logo.png" alt="Universidad Austral de Chile" /><span>Ingeniería<br />Ambiental</span></a>
-    <button class="burger" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button>
+    <a class="brand" href="/" aria-label="Ingeniería Ambiental UACh, inicio"><img src="/img/logo.png" alt="Universidad Austral de Chile" /></a>
+    <button class="burger" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg></button>
     <nav class="nav">
       {menu.map(([texto, destino]) => Array.isArray(destino)
-        ? <div class="sub"><button aria-expanded="false">{texto}</button><div>{destino.map(([t, h]) => <Enlace href={h}>{t}</Enlace>)}</div></div>
+        ? <div class="sub"><button aria-expanded="false">{texto}</button><div class="drop"><div>{destino.map(([t, h]) => <Enlace href={h}>{t}</Enlace>)}</div></div></div>
         : <Enlace href={destino}>{texto}</Enlace>)}
       <Enlace class="cta" href={ADMISION}>Postula aquí</Enlace>
     </nav>
